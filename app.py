@@ -91,7 +91,7 @@ if chave_digitada:
                 dados_chave["data_ultimo_uso"] = hoje_str
 
             if dados_chave["usos_hoje"] < limite:
-                
+                acesso_liberado = True
                 
                 mensagem_status = (
                     f"Chave {tipo} ativa! (Gerações usadas hoje: "
