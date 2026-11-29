@@ -91,13 +91,13 @@ if chave_digitada:
                 dados_chave["data_ultimo_uso"] = hoje_str
 
             if dados_chave["usos_hoje"] < limite:
-                dados_chave["usos_hoje"] += 1
-                doc_ref.set(dados_chave, merge=True)
-                acesso_liberado = True
+                
+                
                 mensagem_status = (
-                    f"Chave {tipo} ativa! (Uso {dados_chave['usos_hoje']}/"
-                    f"{limite} hoje)"
+                    f"Chave {tipo} ativa! (Gerações usadas hoje: "
+                    f"{dados_chave['usos_hoje']}/{limite})"
                 )
+                                
             else:
                 if tipo == "bonus":
                     mensagem_status = (
@@ -133,6 +133,8 @@ if acesso_liberado:
                     " configurada nos Secrets do Streamlit Cloud."
                 )
             else:
+                dados_chave["usos_hoje"] += 1
+                doc_ref.set(dados_chave, merge=True)
                 with st.spinner(
                     "A Inteligência Artificial está estruturando o seu"
                     " roteiro dark, gatilhos mentais e metadados..."
