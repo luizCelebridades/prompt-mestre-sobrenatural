@@ -176,10 +176,8 @@ else:
     st.markdown("---")
     st.markdown("### Quer acesso sem se preocupar com limites?")
     st.markdown(f"São {LIMITES['assinante']} gerações por dia, todos os dias, para quem assina o plano completo.")
-    st.markdown(
-        "[👉 Clique aqui para assinar o plano completo na"
-        " Kiwify](https://pay.kiwify.com.br/rHfgxUR)"
-    )
+    st.link_button("👉 Assinar o plano completo na Kiwify", "https://pay.kiwify.com.br/rHfgxUR", type="primary")
+    st.markdown("---")
     st.markdown("Suporte (toque no ícone para copiar o e-mail):")
 
 
